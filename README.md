@@ -1,0 +1,208 @@
+<p align="center">
+  <img src="assets/logo.png" width="128" height="128" alt="MIRAIKEI logo">
+</p>
+
+# MIRAIKEI MCP Server
+
+[日本語](README.ja.md)
+
+Connect AI apps and agents to **MIRAIKEI**, a business suite for companies and sole proprietors in Japan. Invoicing, accounting, expenses, HR, workflow approvals, CRM, payments and a team workspace work together in one organization.
+
+The MIRAIKEI MCP server is a remote server hosted by MIRAIKEI Inc. This repository contains connection guides and marketplace manifests only. It does not contain the server's source code.
+
+| | |
+|---|---|
+| Endpoint | `https://www.miraikei.com/mcp` |
+| Transport | Streamable HTTP |
+| Authentication | OAuth 2.1 (authorization code with PKCE) |
+| Tools | 500+ (sole-proprietor organizations also get MIRAI Tax tools) |
+| Website | https://www.miraikei.com/ |
+
+## What you can do
+
+Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI apps:
+
+| App | What it covers | Scopes |
+|---|---|---|
+| MIRAI Invoice | Issuing, receiving and collecting invoices and other business documents | `invoice:*` |
+| MIRAI Accounting | Journal entries, trial balances and financial statements | `accounting:*` |
+| MIRAI Expense | Expense reports and reimbursement requests | `expenses:*` |
+| MIRAI HR | Attendance, payroll and HR procedures | `hr:*` |
+| MIRAI Flow | Requests, approvals and decisions | `flow:*` |
+| MIRAI Connect | Business cards, customers and deals | `connect:*` |
+| MIRAI Pay | Payment and deposit records, customers, checkout links, subscriptions and accounting sync | `pay:*` |
+| MIRAI Workspace | Chat, tasks, documents, meetings and files | `workspace:*` |
+| MIRAI Hub | Organization details, offices and departments, master data such as customers, bank accounts, project allocations and import status | `hub:*` |
+| MIRAI Tax | Tax returns for sole proprietors | `tax:*` |
+| MIRAI Tax Pro | Client management for tax accounting firms | `taxpro:*` |
+
+- The tools an AI app sees change only with the organization type (company or sole proprietor): MIRAI Tax tools appear only for sole-proprietor organizations. The plan and contracts, the person's permissions and what the organization and the person allow change which operations can run. MIRAI Invoice and MIRAI Accounting are available on every plan.
+- Tool titles and descriptions are returned in Japanese.
+
+## Example prompts
+
+| Topic | Prompt |
+|---|---|
+| Unpaid invoices | List the invoices that are past due and still unpaid, grouped by customer and sorted by the remaining amount. |
+| Monthly totals | Show last month's trial balance and tell me the sales total and the five largest expense accounts. |
+| Expense approvals | Summarize the expense reports waiting for approval by submitter, with counts and amounts. |
+| Attendance | From this month's attendance summary, tell me who has the most overtime and who has open alerts. |
+| Invoice drafts | Create a draft invoice for this month with the same lines as last month. Do not issue it. |
+
+## How access works
+
+- The AI can only use operations that are within the connecting person's MIRAIKEI permissions and that both the organization and the person have allowed.
+- Scopes are the upper limit. When signing in, the person chooses the organization and the operations to allow.
+- Some operations, such as issuing or sending invoices and approving journal entries, are prepared by the AI first. Normally, the person reviews the operation on a MIRAIKEI page and confirms it, and then the AI runs it. A reply in the AI conversation does not count as this confirmation. Other allowed operations, such as creating or editing invoice drafts, are saved as soon as the AI runs them.
+- For operations the organization allows to be delegated, the person can choose 「条件内で委任」 (Delegate within limits) when consenting, and the AI then runs them without confirmation.
+- Only when the organization has turned it on, a person can verify their identity with a passkey or an email code and then let the AI run selected operations without confirmation for a set time (1 to 24 hours, up to the organization's maximum). This is available only to administrators (or higher) of the app the operation belongs to (MIRAI Invoice, MIRAI Accounting, MIRAI HR or MIRAI Workspace), connecting from an app that MIRAIKEI has verified, and only for operations the organization has selected. It is off by default. The person is notified when it starts and ends, and can stop it at any time.
+- Some operations are confirmed by the person every time, even when delegated. Examples include approving or rejecting requests in MIRAI Flow, changing HR access or accounts, closing a fiscal year and permanently deleting files from the trash.
+- Every connection includes tools that send feedback and problem reports to the MIRAIKEI team. These tools create support tickets, even when the connection has only read scopes.
+- You can review and disconnect connections at any time on the 「AI接続設定（MCP）」 (AI connections) page in MIRAIKEI.
+
+## Before you connect
+
+An organization admin must turn on AI integration first. It is off by default.
+
+1. In MIRAI Hub settings, open 「AI接続設定（MCP）」 (AI connections).
+2. Go to 「組織の設定」 (Organization settings).
+3. Turn on 「この組織で AI 連携を使う」 (Use AI integration in this organization) and save.
+
+After that, members can connect from their AI apps.
+
+## Client support
+
+| Client | Status |
+|---|---|
+| Claude | Add it as a custom connector with the endpoint URL. A listing in the Claude Connectors Directory has been submitted and is under review. |
+| Claude Code, Cursor, Visual Studio Code, Gemini CLI | Configuration examples are below. |
+| ChatGPT, Gemini app, Microsoft 365 Copilot, Meta Muse, Perplexity | Planned. Not available yet. |
+| Cline | Planned. Not available yet. |
+| Other MCP clients | Not available as is. See [Other clients](#other-clients). |
+
+The configuration examples may not match every client version. Screen and field names can differ. When you add the URL and start connecting, the MIRAIKEI sign-in page opens.
+
+On the MIRAIKEI page that opens, sign in and choose the organization. Then choose the operations to allow and press 「許可してつなぐ」 (Allow and connect).
+
+### Claude
+
+1. In **Customize > Connectors**, press **+ Add** and choose **Add custom connector**.
+2. Enter a name (for example, `MIRAIKEI`) and the URL `https://www.miraikei.com/mcp`, then press **Continue**.
+3. Under **OAuth client**, choose **Register automatically** and press **Add**.
+4. Press **Connect** and sign in to MIRAIKEI.
+5. In a conversation, turn on MIRAIKEI under **+ > Connectors**.
+
+On Team and Enterprise plans, an owner first adds the connector from **Organization settings > Connectors**.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http --callback-port 48484 miraikei https://www.miraikei.com/mcp
+```
+
+Then open `/mcp` in Claude Code and start authentication for `miraikei`.
+
+### Cursor
+
+Add the following to `mcp.json`, then connect `miraikei` from the MCP list.
+
+```json
+{
+  "mcpServers": {
+    "miraikei": {
+      "url": "https://www.miraikei.com/mcp"
+    }
+  }
+}
+```
+
+### Visual Studio Code
+
+Run **MCP: Add Server** from the Command Palette, choose **HTTP**, enter `https://www.miraikei.com/mcp` and use `miraikei` as the server ID. When asked to sign in, continue.
+
+### Gemini CLI
+
+Install this repository as an extension:
+
+```bash
+gemini extensions install https://github.com/MIRAIKEI-Inc/miraikei-mcp
+```
+
+Or add the following to `settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "miraikei": {
+      "httpUrl": "https://www.miraikei.com/mcp",
+      "oauth": {
+        "enabled": true,
+        "redirectUri": "http://localhost:7777/oauth/callback"
+      }
+    }
+  }
+}
+```
+
+Then run `/mcp auth miraikei` in Gemini CLI.
+
+### Other clients
+
+MIRAIKEI accepts sign-in only from apps whose redirect URIs it has registered in advance. The client registration endpoint returns a `client_id` only when the redirect URIs match one of those apps. Apps other than Claude, Claude Code, Cursor, Visual Studio Code and Gemini CLI cannot connect as is. To connect from another app, contact us with the app name and its redirect URIs.
+
+The values below are for reference.
+
+| Item | Value |
+|---|---|
+| Endpoint | `https://www.miraikei.com/mcp` |
+| Protected resource metadata | `https://www.miraikei.com/.well-known/oauth-protected-resource/mcp` |
+| Authorization server metadata | `https://www.miraikei.com/.well-known/oauth-authorization-server` |
+| Authorization endpoint | `https://www.miraikei.com/api/oidc/authorize` |
+| Token endpoint | `https://www.miraikei.com/api/oidc/token` |
+| Client registration | `https://www.miraikei.com/api/oidc/register` |
+| Token revocation | `https://www.miraikei.com/api/oidc/revoke` |
+| Grant types | `authorization_code`, `refresh_token` |
+| PKCE | `S256` (required) |
+| Token endpoint auth method | `none` (public client) |
+| `resource` parameter | `https://www.miraikei.com/mcp` |
+
+## Authentication details
+
+- AI apps connect with the OAuth 2.1 authorization code flow. PKCE (`S256`) is required, and the `resource` parameter must be the endpoint URL.
+- If the token is missing or expired, the server returns `401` with a `WWW-Authenticate` header. Its `resource_metadata` points to the protected resource metadata, where AI apps find the authorization server.
+- Access tokens last at most 5 minutes and are renewed with a refresh token. A connection lasts at most 7 days, or less if the organization's sign-in rules are shorter. After that, sign in again from the AI app.
+- Scopes use the form `<app>:<permission>`, for example `invoice:read`. The full list is `scopes_supported` in the protected resource metadata.
+
+## Pricing
+
+- MIRAIKEI has a free plan. The Standard plan for companies is ¥3,980 per month, billed annually (excluding tax). Plans for sole proprietors are also on the pricing page.
+- What you can use through MCP follows your organization's MIRAIKEI plan and contracts.
+- Plans and pricing (Japanese): https://miraikei.jp/#pricing
+
+## Support
+
+- Email: info@miraikei.com
+- After connecting, you can also ask the AI to report a problem to the MIRAIKEI team.
+
+## Privacy and terms
+
+- [Privacy Policy](https://www.miraikei.com/privacy) (Japanese)
+- [Terms of Service](https://www.miraikei.com/terms) (Japanese)
+
+## Files in this repository
+
+| File | Used by |
+|---|---|
+| `.cursor-plugin/plugin.json`, `mcp.json` | Cursor Marketplace |
+| `gemini-extension.json` | Gemini CLI extensions |
+| `server.json` | Official MCP Registry |
+| `llms-install.md` | Cline and other AI agents that install MCP servers |
+| `assets/` | Logos |
+
+## About
+
+MIRAIKEI is provided by MIRAIKEI Inc. (株式会社MIRAIKEI). https://miraikei.jp/
+
+## License
+
+The documentation and configuration files in this repository are available under the [MIT License](LICENSE). The license does not grant rights to the MIRAIKEI name or logo.

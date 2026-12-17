@@ -1,0 +1,14 @@
+{
+  "name": "miraikei",
+  "version": "1.0.0",
+  "description": "Work with MIRAIKEI invoices, accounting, expenses, HR, workflow approvals, CRM and payments for businesses in Japan.",
+  "mcpServers": {
+    "miraikei": {
+      "httpUrl": "https://www.miraikei.com/mcp",
+      "oauth": {
+        "enabled": true,
+        "redirectUri": "http://localhost:7777/oauth/callback"
+      }
+    }
+  }
+}

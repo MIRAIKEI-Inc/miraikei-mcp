@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.miraikei/miraikei",
+  "title": "MIRAIKEI",
+  "description": "Invoices, accounting, expenses, HR, workflow, CRM and payments for businesses in Japan.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.miraikei.com/",
+  "repository": {
+    "url": "https://github.com/MIRAIKEI-Inc/miraikei-mcp",
+    "source": "github",
+    "id": "1501264517"
+  },
+  "icons": [
+    {
+      "src": "https://www.miraikei.com/icons/MIRAIKEI_logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.miraikei.com/mcp"
+    }
+  ]
+}

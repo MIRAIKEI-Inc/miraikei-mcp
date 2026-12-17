@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "miraikei": {
+      "type": "http",
+      "url": "https://www.miraikei.com/mcp"
+    }
+  }
+}
