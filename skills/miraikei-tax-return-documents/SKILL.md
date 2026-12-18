@@ -21,11 +21,12 @@ compatibility: MIRAIKEI の MCP サーバー（https://www.miraikei.com/mcp）�
 2. 対象の年分をユーザーに確かめます。
 3. 次のものを順に読みます。
    - `tax_filing_status`: 申告の進み具合と、入力が必要な項目
-   - `tax_home_get`: 仕分けていない取引・ゴミ箱・読んでいないお知らせの件数
-   - `tax_transactions_list`: その年の取引（仕分けていないもの・証憑のないものを探します）
+   - `tax_home_get`: 仕分けていない取引・ゴミ箱・読んでいないお知らせの件数（対象の年分だけの件数とは限りません）
+   - `tax_transactions_list`: `dateFrom`・`dateTo` に対象の年の 1 月 1 日と 12 月 31 日を入れ、`nextCursor` が返る間は続きを全部読みます。仕分けていない取引は `mode: "unsorted"` で探します。
+   - `tax_transaction_get`: 一覧には証憑の有無が出ないので、証憑を確かめる取引は `id` を渡して 1 件ずつ読み、`receiptId` を見ます。
    - `tax_filing_draft_get`: 申告書の下書きと検査の結果
    - `tax_notices_list`: 申告の期限・納付の期限などのお知らせ
-4. 足りないものを「入力が必要な項目」「仕分けていない取引」「証憑のない取引」「下書きの検査で見つかったこと」に分けて見せます。件数と、直す場所（MIRAIKEI の画面の名前）を書きます。
+4. 足りないものを「入力が必要な項目」「仕分けていない取引」「証憑のない取引」「下書きの検査で見つかったこと」に分けて見せます。件数と、直す場所（MIRAIKEI の画面の名前）を書きます。証憑は `tax_transaction_get` で確かめた取引だけを数え、まだ確かめていない取引の件数は分けて書きます（確かめていない取引を「証憑のない取引」に入れません）。
 5. ユーザーが直すと決めたものだけ、下の「書き込みの操作」に進みます。
 
 ## 使うツール
@@ -35,7 +36,8 @@ compatibility: MIRAIKEI の MCP サーバー（https://www.miraikei.com/mcp）�
 | `miraikei_context` | 組織と使える操作の確認 |
 | `tax_filing_status` | 申告の進み具合と入力が必要な項目 |
 | `tax_home_get` | 仕分けていない取引などの件数 |
-| `tax_transactions_list` | その年の取引 |
+| `tax_transactions_list` | その年の取引（証憑の有無は返りません） |
+| `tax_transaction_get` | 取引 1 件の詳細と証憑（`receiptId`） |
 | `tax_filing_draft_get` | 申告書の下書きと検査結果 |
 | `tax_notices_list` | 確定申告のお知らせ |
 | `tax_classify_prepare` | 取引の仕分けの準備 |

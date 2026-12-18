@@ -21,11 +21,13 @@ compatibility: MIRAIKEI の MCP サーバー（https://www.miraikei.com/mcp）�
 2. `accounting_context` で会計年度と税の前提を読み、対象の月が入る会計年度の `fiscalYearId` を決めます（会計年度は自動では選ばれません）。対象の月をユーザーに確かめます（「先月」「今月」は日本時間で数えます）。
 3. 次のものを順に集めます。
    - 承認されていない仕訳: `accounting_search_journals` に月の初日と末日、`approvalStatus: "pending"`、続けて `"draft"`
-   - 登録していない銀行・カードの明細: `accounting_statements_list` の `kind: "lines"`（月で絞る）
+   - 登録していない銀行・カードの明細: `accounting_statements_list` に `kind: "lines"`・`state: "unprocessed"`・`month`（`YYYY-MM`）を入れます。`state` を省くと、処理済みと対象外の明細も入ります。
    - 入力待ちの書類: `accounting_evidence` の `view: "uploads"`
    - 経理確認待ちの経費: `expenses_approvals_list` の `accountingQueue`（経費のスコープがある接続だけ）
-   - 未入金の請求書: `invoice_search` の `status: "overdue"`（請求書のスコープがある接続だけ）
-4. `accounting_report` の `kind: "trial_balance"` に月の初日と末日を入れ、承認済みの仕訳だけで月の試算表を読みます。売上と、金額の大きい経費の科目を 5 つまとめます。`taxUnresolved` があれば、税区分の決まっていない明細があることも伝えます。
+   - 未入金の請求書: `invoice_search` を `status` で絞らずに読み、`remainingAmount` が 0 より大きいものを未入金とします。期限超過（`overdue` が `true`）と未入金全体は分けて書き、決済済み・入金待ち（`cardPaid` が `true`）は未入金から外して別に書きます（請求書のスコープがある接続だけ）。
+
+   どのツールも `nextCursor` が返る間は続きを読みます。読み切れなかったときは、件数と金額が一部の集計だと書きます。
+4. `accounting_report` の `kind: "trial_balance"` に月の初日と末日を入れ、承認済みの仕訳だけで月の試算表を読みます（`approvedOnly` は `true` のままにします）。行は補助科目ごとに分かれているので、全ページを読んでから科目（`chartId`）ごとに合計し、売上と、金額の大きい経費の科目を 5 つまとめます。最初のページだけで上位を決めません。`taxUnresolved` があれば、税区分の決まっていない明細の数（`taxUnresolved.lineCount`）も伝えます。
 5. 結果を「残っている作業（件数と金額）」と「月の数字」に分けて見せます。どのツールで読めなかったか（権限・スコープの不足）も書きます。
 
 ## 使うツール
