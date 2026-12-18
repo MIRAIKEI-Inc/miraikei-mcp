@@ -25,7 +25,9 @@ compatibility: MIRAIKEI の MCP サーバー（https://www.miraikei.com/mcp）�
 5. 気になる申請は、明細を `expenses_report_get` で、経理確認したときの仕訳の見込みを `expenses_report_journal_preview`（`reportId` を渡す）で確かめます。読めなかった値は 0 件・なしとして扱わず、読めなかったと書きます。
 6. ユーザーが承認・差し戻しを決めたものだけ、下の「書き込みの操作」に進みます。
 
-一覧は 1 回に最大 200 件です。経理確認待ち（`accountingQueue`）は、経理確認できる人なら全社の申請、それ以外の人なら自分の申請だけが返ります（`viewer.accountingScope` が `org` か `mine`）。
+経理確認待ち（`accountingQueue`）に入る申請は、`viewer.accountingScope` で分かります。`mine` なら自分の申請だけ、`org` なら組織の申請のうち自分が見られるものです（担当事業所の制限などがあり、全社とは限りません）。経理確認を実行できるかは、別の値 `viewer.canConfirmAccounting` で判断します。
+
+`myTasks` と `accountingQueue` はそれぞれ最大 200 件です。件数を `kpis.myPendingCount` と `kpis.accountingReviewCount` に照らし、一覧のほうが少ないときは、申請した人ごとの集計が一部の申請だけのものだと書きます。
 
 ## 使うツール
 
