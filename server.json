@@ -3,8 +3,8 @@
   "name": "com.miraikei/miraikei",
   "title": "MIRAIKEI",
   "description": "Invoices, accounting, expenses, HR, workflow, CRM and payments for businesses in Japan.",
-  "version": "1.0.0",
-  "websiteUrl": "https://www.miraikei.com/",
+  "version": "1.0.1",
+  "websiteUrl": "https://www.miraikei.com/en/docs/mcp",
   "repository": {
     "url": "https://github.com/MIRAIKEI-Inc/miraikei-mcp",
     "source": "github",

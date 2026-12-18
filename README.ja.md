@@ -16,7 +16,7 @@ MIRAIKEI の MCP サーバーは、株式会社MIRAIKEI が運用するリモー
 | 通信の方式 | Streamable HTTP |
 | 認証 | OAuth 2.1（認可コード＋PKCE） |
 | 道具の数 | 500 以上（個人事業の組織には MIRAI確定申告の道具も出ます） |
-| サイト | https://www.miraikei.com/ |
+| サイト | https://www.miraikei.com/docs/mcp |
 
 ## できること
 

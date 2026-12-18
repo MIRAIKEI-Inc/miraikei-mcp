@@ -16,7 +16,7 @@ The MIRAIKEI MCP server is a remote server hosted by MIRAIKEI Inc. This reposito
 | Transport | Streamable HTTP |
 | Authentication | OAuth 2.1 (authorization code with PKCE) |
 | Tools | 500+ (sole-proprietor organizations also get MIRAI Tax tools) |
-| Website | https://www.miraikei.com/ |
+| Website | https://www.miraikei.com/en/docs/mcp |
 
 ## What you can do
 
