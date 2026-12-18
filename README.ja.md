@@ -54,6 +54,12 @@ codex plugin marketplace add MIRAIKEI-Inc/miraikei-mcp
 codex plugin add miraikei@miraikei-mcp
 ```
 
+入れたあと、次のコマンドでサインインを始めます。
+
+```bash
+codex mcp login miraikei
+```
+
 #### Claude・Cursor・Visual Studio Code・Gemini CLI
 
 [アプリごとの手順](#アプリごとの対応状況)を見てください。
