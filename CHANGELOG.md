@@ -3,6 +3,7 @@
 ## 1.1.2 (unreleased)
 
 - README and llms-install.md: the tools an AI app sees now also depend on the operations allowed on the connection. The tools every connection gets always appear; other operations need reconnecting and allowing them.
+- README: feedback and problem reports to the MIRAIKEI team no longer come with every connection. They need 「MIRAIKEI への不具合の報告」 (scope `mcp:report`) allowed when connecting.
 - Skills: when a tool they use is missing, tell the user to reconnect MIRAIKEI and allow that operation.
 
 ## 1.1.1 (2026-12-18)

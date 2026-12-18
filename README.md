@@ -128,7 +128,7 @@ Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI 
 - For operations the organization allows to be delegated, the person can choose 「条件内で委任」 (Delegate within limits) when consenting, and the AI then runs them without confirmation.
 - Only when the organization has turned it on, a person can verify their identity with a passkey or an email code and then let the AI run selected operations without confirmation for a set time (1 to 24 hours, up to the organization's maximum). This is available only to administrators (or higher) of the app the operation belongs to (MIRAI Invoice, MIRAI Accounting, MIRAI HR or MIRAI Workspace), connecting from an app that MIRAIKEI has verified, and only for operations the organization has selected. It is off by default. The person is notified when it starts and ends, and can stop it at any time.
 - Some operations are confirmed by the person every time, even when delegated. Examples include approving or rejecting requests in MIRAI Flow, changing HR access or accounts, closing a fiscal year and permanently deleting files from the trash.
-- Every connection includes tools that send feedback and problem reports to the MIRAIKEI team. These tools create support tickets, even when the connection has only read scopes.
+- Feedback and problem reports to the MIRAIKEI team are sent only from connections where the person allowed 「MIRAIKEI への不具合の報告」 (Report problems to MIRAIKEI, scope `mcp:report`) when connecting. The organization must allow it too; it is off at first.
 - You can review and disconnect connections at any time on the 「AI接続設定（MCP）」 (AI connections) page in MIRAIKEI.
 
 ## Client support
@@ -258,7 +258,7 @@ The values below are for reference.
 ## Support
 
 - Email: info@miraikei.com
-- After connecting, you can also ask the AI to report a problem to the MIRAIKEI team.
+- If you allowed 「MIRAIKEI への不具合の報告」 (Report problems to MIRAIKEI) when connecting, you can also ask the AI to report a problem to the MIRAIKEI team.
 
 ## Privacy and terms
 
