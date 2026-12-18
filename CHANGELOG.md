@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (unreleased)
+
+- README and llms-install.md: the tools an AI app sees now also depend on the operations allowed on the connection. The tools every connection gets always appear; other operations need reconnecting and allowing them.
+- Skills: when a tool they use is missing, tell the user to reconnect MIRAIKEI and allow that operation.
+
 ## 1.1.1 (2026-12-18)
 
 - README: add the Codex sign-in command (`codex mcp login miraikei`) after installing the plugin.
