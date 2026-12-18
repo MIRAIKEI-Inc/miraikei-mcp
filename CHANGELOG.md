@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-18)
+
+- README: add the Codex sign-in command (`codex mcp login miraikei`) after installing the plugin.
+
 ## 1.1.0 (2026-12-18)
 
 - Add five skills (Japanese): month-end close, unpaid invoices, expense approvals, attendance close and tax return documents.
