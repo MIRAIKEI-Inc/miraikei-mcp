@@ -117,7 +117,7 @@ Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI 
 | MIRAI Tax Pro | Client management for tax accounting firms | `taxpro:*` |
 
 - The tools an AI app sees change with the operations the person allowed when connecting and with the organization type (company or sole proprietor). MIRAI Tax tools appear only for sole-proprietor organizations. The plan and contracts, the person's permissions and what the organization allows change which of them can run. MIRAI Invoice and MIRAI Accounting are available on every plan.
-- The tools every connection gets (`miraikei_context`, help, guides and so on) always appear. To use other operations, reconnect from the AI app and allow them.
+- The tools every connection gets (`miraikei_context`, help, guides and so on) always appear. To use an operation that was not allowed when connecting, reconnect from the AI app and allow it. Reconnecting does not help when the organization does not allow the operation or the person lacks the permission. `miraikei_context` shows the reason for each operation.
 - Tool titles and descriptions are returned in Japanese.
 
 ## How access works
