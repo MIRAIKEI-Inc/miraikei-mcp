@@ -1,0 +1,17 @@
+{
+  "name": "miraikei-mcp",
+  "owner": {
+    "name": "MIRAIKEI Inc.",
+    "email": "info@miraikei.com"
+  },
+  "metadata": {
+    "description": "MIRAIKEI MCP server and skills for businesses in Japan"
+  },
+  "plugins": [
+    {
+      "name": "miraikei",
+      "source": "./",
+      "description": "MIRAIKEI MCP server and skills"
+    }
+  ]
+}

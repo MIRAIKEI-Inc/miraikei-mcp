@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "miraikei",
+  "version": "1.1.0",
+  "description": "Work with MIRAIKEI invoices, accounting, expenses, HR, workflow approvals, CRM and payments for businesses in Japan. Includes skills for month-end close, unpaid invoices, expense approvals, attendance close and tax return documents.",
+  "author": {
+    "name": "MIRAIKEI Inc.",
+    "email": "info@miraikei.com",
+    "url": "https://www.miraikei.com"
+  },
+  "homepage": "https://www.miraikei.com/en/docs/mcp",
+  "repository": "https://github.com/MIRAIKEI-Inc/miraikei-mcp",
+  "license": "MIT",
+  "keywords": [
+    "miraikei",
+    "accounting",
+    "invoices",
+    "expenses",
+    "hr",
+    "japan",
+    "mcp"
+  ]
+}

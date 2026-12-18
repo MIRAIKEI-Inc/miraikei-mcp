@@ -1,11 +1,11 @@
 {
   "name": "miraikei",
   "displayName": "MIRAIKEI",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "minClientVersions": {
     "cursor": "3.13.0"
   },
-  "description": "Work with MIRAIKEI invoices, accounting, expenses, HR, workflow approvals, CRM and payments for businesses in Japan.",
+  "description": "Work with MIRAIKEI invoices, accounting, expenses, HR, workflow approvals, CRM and payments for businesses in Japan. Includes skills for month-end close, unpaid invoices, expense approvals, attendance close and tax return documents.",
   "author": {
     "name": "MIRAIKEI Inc.",
     "email": "info@miraikei.com"
@@ -36,5 +36,6 @@
     "japan",
     "mcp"
   ],
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./.cursor-plugin/mcp.json",
+  "skills": "./skills/"
 }

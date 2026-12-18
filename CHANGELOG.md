@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-18)
+
+- Add five skills (Japanese): month-end close, unpaid invoices, expense approvals, attendance close and tax return documents.
+- Add plugin manifests for Claude Code (`.claude-plugin/`, `.mcp.json`), Codex and other Agent Plugins clients (`plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json`). The Cursor plugin now includes the skills; its MCP configuration moved to `.cursor-plugin/mcp.json`.
+- README: start with a short getting-started path (turn on AI integration, install, allow access, first prompt).
+
 ## 1.0.1 (2026-12-18)
 
 - Point the website links in the README files and manifests to the MCP documentation page (https://www.miraikei.com/en/docs/mcp, Japanese: https://www.miraikei.com/docs/mcp).
