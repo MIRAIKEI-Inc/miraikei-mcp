@@ -18,7 +18,7 @@ compatibility: MIRAIKEI の MCP サーバー（https://www.miraikei.com/mcp）�
 ## 手順
 
 1. `miraikei_context` で、つないでいる組織と、使える操作を確かめます。組織が違うときは止めます。
-2. `hr_context` で、自分の労務の権限と使える機能を確かめます。
+2. `hr_context` で、自分の労務の権限と使える機能を確かめます。`warnings` に `hr_setup_required:` で始まる行があるときは、MIRAI 労務の準備がまだです。呼び直さずに、MIRAI 労務を Web で一度開くよう伝えて止めます。
 3. 対象の月をユーザーに確かめます（日本時間の `YYYY-MM`）。`hr_attendance` を次の `view` で読みます。
    - `month_status`: 月の締めの状況と、処理していない件数
    - `month_summary`: 人ごとの労働時間・残業・打刻漏れ・36協定の上限までの進み具合

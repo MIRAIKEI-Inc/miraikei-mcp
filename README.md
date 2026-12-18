@@ -245,7 +245,7 @@ The values below are for reference.
 ## Authentication details
 
 - AI apps connect with the OAuth 2.1 authorization code flow. PKCE (`S256`) is required, and the `resource` parameter must be the endpoint URL.
-- If the token is missing or expired, the server returns `401` with a `WWW-Authenticate` header. Its `resource_metadata` points to the protected resource metadata, where AI apps find the authorization server.
+- If the token is missing or expired, the server returns `401` with a `WWW-Authenticate` header. Its `resource_metadata` points to the protected resource metadata, where AI apps find the authorization server, and its `scope` lists the scopes to request when connecting. When the connection has to be made again, the response body also includes `reason` and `message` / `message_en` (how to reconnect).
 - Access tokens last at most 5 minutes and are renewed with a refresh token. A connection lasts at most 7 days, or less if the organization's sign-in rules are shorter. After that, sign in again from the AI app.
 - Scopes use the form `<app>:<permission>`, for example `invoice:read`. The full list is `scopes_supported` in the protected resource metadata.
 
