@@ -18,6 +18,80 @@ The MIRAIKEI MCP server is a remote server hosted by MIRAIKEI Inc. This reposito
 | Tools | 500+ (sole-proprietor organizations also get MIRAI Tax tools) |
 | Website | https://www.miraikei.com/en/docs/mcp |
 
+## Getting started
+
+### 1. Turn on AI integration (an organization admin, once)
+
+It is off by default.
+
+1. In MIRAI Hub settings, open 「AI接続設定（MCP）」 (AI connections).
+2. Go to 「組織の設定」 (Organization settings).
+3. Turn on 「この組織で AI 連携を使う」 (Use AI integration in this organization) and save.
+
+### 2. Install it in your AI app
+
+Install the plugin in Claude Code or Codex. The skills are installed with it.
+
+#### Claude Code
+
+```bash
+claude plugin marketplace add MIRAIKEI-Inc/miraikei-mcp
+```
+
+```bash
+claude plugin install miraikei@miraikei-mcp
+```
+
+Open `/mcp` in Claude Code, select the MIRAIKEI server and start authentication.
+
+#### Codex
+
+```bash
+codex plugin marketplace add MIRAIKEI-Inc/miraikei-mcp
+```
+
+```bash
+codex plugin add miraikei@miraikei-mcp
+```
+
+#### Claude, Cursor, Visual Studio Code, Gemini CLI
+
+See [Client support](#client-support).
+
+### 3. Allow access on the MIRAIKEI page
+
+When you start connecting, the MIRAIKEI sign-in page opens in your browser.
+
+1. Sign in to MIRAIKEI.
+2. Choose the organization the AI works with. If you belong to more than one, the AI works only with the one you choose here.
+3. Choose the operations to allow and press 「許可してつなぐ」 (Allow and connect).
+
+If you see that AI integration is off, ask your organization admin to do step 1.
+
+### 4. Try a first prompt
+
+| Topic | Prompt |
+|---|---|
+| Unpaid invoices | List the invoices that are past due and still unpaid, grouped by customer and sorted by the remaining amount. |
+| Monthly totals | Show last month's trial balance and tell me the sales total and the five largest expense accounts. |
+| Expense approvals | Summarize the expense reports waiting for approval by submitter, with counts and amounts. |
+| Attendance | From this month's attendance summary, tell me who has the most overtime and who has open alerts. |
+| Invoice drafts | Create a draft invoice for this month with the same lines as last month. Do not issue it. |
+
+## Skills
+
+The plugin installs these skills. The AI picks the skill that fits your request. In every skill, operations such as sending, approving or closing run only after the person confirms them on a MIRAIKEI page.
+
+| Skill | Use it to |
+|---|---|
+| `miraikei-month-end-close` | Check unapproved journal entries, unregistered statement lines and expenses waiting for accounting review before the month-end close |
+| `miraikei-unpaid-invoices` | Check unpaid and overdue invoices and prepare payment reminders |
+| `miraikei-expense-approvals` | Check expense reports waiting for approval or accounting review |
+| `miraikei-attendance-close` | Check missing punches, open approvals and overtime limits before closing attendance |
+| `miraikei-tax-return-documents` | Check missing entries and receipts before filing a tax return (sole-proprietor organizations) |
+
+The skills are written in Japanese. See [`skills/`](skills/).
+
 ## What you can do
 
 Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI apps:
@@ -39,16 +113,6 @@ Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI 
 - The tools an AI app sees change only with the organization type (company or sole proprietor): MIRAI Tax tools appear only for sole-proprietor organizations. The plan and contracts, the person's permissions and what the organization and the person allow change which operations can run. MIRAI Invoice and MIRAI Accounting are available on every plan.
 - Tool titles and descriptions are returned in Japanese.
 
-## Example prompts
-
-| Topic | Prompt |
-|---|---|
-| Unpaid invoices | List the invoices that are past due and still unpaid, grouped by customer and sorted by the remaining amount. |
-| Monthly totals | Show last month's trial balance and tell me the sales total and the five largest expense accounts. |
-| Expense approvals | Summarize the expense reports waiting for approval by submitter, with counts and amounts. |
-| Attendance | From this month's attendance summary, tell me who has the most overtime and who has open alerts. |
-| Invoice drafts | Create a draft invoice for this month with the same lines as last month. Do not issue it. |
-
 ## How access works
 
 - The AI can only use operations that are within the connecting person's MIRAIKEI permissions and that both the organization and the person have allowed.
@@ -60,22 +124,13 @@ Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI 
 - Every connection includes tools that send feedback and problem reports to the MIRAIKEI team. These tools create support tickets, even when the connection has only read scopes.
 - You can review and disconnect connections at any time on the 「AI接続設定（MCP）」 (AI connections) page in MIRAIKEI.
 
-## Before you connect
-
-An organization admin must turn on AI integration first. It is off by default.
-
-1. In MIRAI Hub settings, open 「AI接続設定（MCP）」 (AI connections).
-2. Go to 「組織の設定」 (Organization settings).
-3. Turn on 「この組織で AI 連携を使う」 (Use AI integration in this organization) and save.
-
-After that, members can connect from their AI apps.
-
 ## Client support
 
 | Client | Status |
 |---|---|
 | Claude | Add it as a custom connector with the endpoint URL. A listing in the Claude Connectors Directory has been submitted and is under review. |
-| Claude Code, Cursor, Visual Studio Code, Gemini CLI | Configuration examples are below. |
+| Claude Code, Codex | Install the plugin in [Getting started](#getting-started) to get the skills too. |
+| Cursor, Visual Studio Code, Gemini CLI | Configuration examples are below. |
 | ChatGPT, Gemini app, Microsoft 365 Copilot, Meta Muse, Perplexity | Planned. Not available yet. |
 | Cline | Planned. Not available yet. |
 | Other MCP clients | Not available as is. See [Other clients](#other-clients). |
@@ -96,11 +151,25 @@ On Team and Enterprise plans, an owner first adds the connector from **Organizat
 
 ### Claude Code
 
+To get the skills too, install the plugin in [Getting started](#getting-started). To add only the MCP server, run:
+
 ```bash
 claude mcp add --transport http --callback-port 48484 miraikei https://www.miraikei.com/mcp
 ```
 
 Then open `/mcp` in Claude Code and start authentication for `miraikei`.
+
+### Codex
+
+Install the plugin in [Getting started](#getting-started). To add only the MCP server, run:
+
+```bash
+codex mcp add miraikei --url https://www.miraikei.com/mcp
+```
+
+```bash
+codex mcp login miraikei
+```
 
 ### Cursor
 
@@ -148,7 +217,7 @@ Then run `/mcp auth miraikei` in Gemini CLI.
 
 ### Other clients
 
-MIRAIKEI accepts sign-in only from apps whose redirect URIs it has registered in advance. The client registration endpoint returns a `client_id` only when the redirect URIs match one of those apps. Apps other than Claude, Claude Code, Cursor, Visual Studio Code and Gemini CLI cannot connect as is. To connect from another app, contact us with the app name and its redirect URIs.
+MIRAIKEI accepts sign-in only from apps whose redirect URIs it has registered in advance. The client registration endpoint returns a `client_id` only when the redirect URIs match one of those apps. Apps other than Claude, Claude Code, Codex, Cursor, Visual Studio Code and Gemini CLI cannot connect as is. To connect from another app, contact us with the app name and its redirect URIs.
 
 The values below are for reference.
 
@@ -193,7 +262,10 @@ The values below are for reference.
 
 | File | Used by |
 |---|---|
-| `.cursor-plugin/plugin.json`, `mcp.json` | Cursor Marketplace |
+| `.claude-plugin/`, `.mcp.json` | Claude Code plugin |
+| `.agents/plugins/marketplace.json`, `plugin.json`, `mcp.json` | Codex and other Agent Plugins clients |
+| `.cursor-plugin/` | Cursor Marketplace |
+| `skills/` | Skills |
 | `gemini-extension.json` | Gemini CLI extensions |
 | `server.json` | Official MCP Registry |
 | `llms-install.md` | Cline and other AI agents that install MCP servers |

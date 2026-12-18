@@ -1,7 +1,7 @@
 {
   "name": "miraikei",
-  "version": "1.0.1",
-  "description": "Work with MIRAIKEI invoices, accounting, expenses, HR, workflow approvals, CRM and payments for businesses in Japan.",
+  "version": "1.1.0",
+  "description": "Work with MIRAIKEI invoices, accounting, expenses, HR, workflow approvals, CRM and payments for businesses in Japan. Includes skills for month-end close, unpaid invoices, expense approvals, attendance close and tax return documents.",
   "mcpServers": {
     "miraikei": {
       "httpUrl": "https://www.miraikei.com/mcp",
