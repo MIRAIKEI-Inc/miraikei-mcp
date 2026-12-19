@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 (2026-12-19)
+
+- README and llms-install.md: the tools an AI app sees now also depend on the operations allowed on the connection. The tools every connection gets always appear. Operations not allowed when connecting need reconnecting and allowing them; reconnecting does not help when the organization or the person's permissions do not allow them.
+- README: feedback and problem reports to the MIRAIKEI team no longer come with every connection. They need 「MIRAIKEI への不具合の報告」 (scope `mcp:report`) allowed when connecting.
+- README: `401` responses also carry `scope` in `WWW-Authenticate`, and `reason` and `message` / `message_en` in the body when the connection has to be made again.
+- Skills: when a tool they use is missing, check the reason in `miraikei_context` and ask the user to reconnect only when the operation needs consent (`consent_required` or `insufficient_scope`). Attendance close stops when `hr_context` warns `hr_setup_required:`.
+
 ## 1.1.1 (2026-12-18)
 
 - README: add the Codex sign-in command (`codex mcp login miraikei`) after installing the plugin.

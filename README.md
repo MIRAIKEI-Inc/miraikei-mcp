@@ -116,7 +116,8 @@ Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI 
 | MIRAI Tax | Tax returns for sole proprietors | `tax:*` |
 | MIRAI Tax Pro | Client management for tax accounting firms | `taxpro:*` |
 
-- The tools an AI app sees change only with the organization type (company or sole proprietor): MIRAI Tax tools appear only for sole-proprietor organizations. The plan and contracts, the person's permissions and what the organization and the person allow change which operations can run. MIRAI Invoice and MIRAI Accounting are available on every plan.
+- The tools an AI app sees change with the operations the person allowed when connecting and with the organization type (company or sole proprietor). MIRAI Tax tools appear only for sole-proprietor organizations. The plan and contracts, the person's permissions and what the organization allows change which of them can run. MIRAI Invoice and MIRAI Accounting are available on every plan.
+- The tools every connection gets (`miraikei_context`, help, guides and so on) always appear. To use an operation that was not allowed when connecting, reconnect from the AI app and allow it. Reconnecting does not help when the organization does not allow the operation or the person lacks the permission. `miraikei_context` shows the reason for each operation.
 - Tool titles and descriptions are returned in Japanese.
 
 ## How access works
@@ -127,7 +128,7 @@ Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI 
 - For operations the organization allows to be delegated, the person can choose 「条件内で委任」 (Delegate within limits) when consenting, and the AI then runs them without confirmation.
 - Only when the organization has turned it on, a person can verify their identity with a passkey or an email code and then let the AI run selected operations without confirmation for a set time (1 to 24 hours, up to the organization's maximum). This is available only to administrators (or higher) of the app the operation belongs to (MIRAI Invoice, MIRAI Accounting, MIRAI HR or MIRAI Workspace), connecting from an app that MIRAIKEI has verified, and only for operations the organization has selected. It is off by default. The person is notified when it starts and ends, and can stop it at any time.
 - Some operations are confirmed by the person every time, even when delegated. Examples include approving or rejecting requests in MIRAI Flow, changing HR access or accounts, closing a fiscal year and permanently deleting files from the trash.
-- Every connection includes tools that send feedback and problem reports to the MIRAIKEI team. These tools create support tickets, even when the connection has only read scopes.
+- Feedback and problem reports to the MIRAIKEI team are sent only from connections where the person allowed 「MIRAIKEI への不具合の報告」 (Report problems to MIRAIKEI, scope `mcp:report`) when connecting. The organization must allow it too; it is off at first.
 - You can review and disconnect connections at any time on the 「AI接続設定（MCP）」 (AI connections) page in MIRAIKEI.
 
 ## Client support
@@ -244,7 +245,7 @@ The values below are for reference.
 ## Authentication details
 
 - AI apps connect with the OAuth 2.1 authorization code flow. PKCE (`S256`) is required, and the `resource` parameter must be the endpoint URL.
-- If the token is missing or expired, the server returns `401` with a `WWW-Authenticate` header. Its `resource_metadata` points to the protected resource metadata, where AI apps find the authorization server.
+- If the token is missing or expired, the server returns `401` with a `WWW-Authenticate` header. Its `resource_metadata` points to the protected resource metadata, where AI apps find the authorization server, and its `scope` lists the scopes to request when connecting. When the connection has to be made again, the response body also includes `reason` and `message` / `message_en` (how to reconnect).
 - Access tokens last at most 5 minutes and are renewed with a refresh token. A connection lasts at most 7 days, or less if the organization's sign-in rules are shorter. After that, sign in again from the AI app.
 - Scopes use the form `<app>:<permission>`, for example `invoice:read`. The full list is `scopes_supported` in the protected resource metadata.
 
@@ -257,7 +258,7 @@ The values below are for reference.
 ## Support
 
 - Email: info@miraikei.com
-- After connecting, you can also ask the AI to report a problem to the MIRAIKEI team.
+- If you allowed 「MIRAIKEI への不具合の報告」 (Report problems to MIRAIKEI) when connecting, you can also ask the AI to report a problem to the MIRAIKEI team.
 
 ## Privacy and terms
 
