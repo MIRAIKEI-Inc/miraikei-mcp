@@ -128,7 +128,7 @@ codex mcp login miraikei
 |---|---|---|
 | `https://www.miraikei.com/mcp/invoice` | MIRAI請求書：請求書などの書類の発行・受領・回収、保存した書類の原本の取り出し | `invoice:read` `invoice:export` `invoice:draft` `invoice:request_approval` `invoice:issue` `invoice:send` `invoice:mark_paid` `accounting:read` `accounting:journal_write` `hub:read` `mcp:report` |
 | `https://www.miraikei.com/mcp/accounting` | MIRAI会計：仕訳・試算表・決算書、明細の登録、外部の会計ソフトとの連携 | `accounting:read` `accounting:journal_write` `accounting:journal_approve` `accounting:statement_read` `accounting:statement_register` `accounting:statement_link` `mcp:report` |
-| `https://www.miraikei.com/mcp/expenses` | MIRAI経費：経費精算・立替の申請と承認 | `accounting:journal_write` `expenses:read` `expenses:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/expenses` | MIRAI経費：経費精算・立替の提出と取り下げ、経理の確認と精算の記録（承認は MIRAI Flow） | `accounting:journal_write` `expenses:read` `expenses:write` `mcp:report` |
 | `https://www.miraikei.com/mcp/hr` | MIRAI労務：勤怠・給与・手続き | `hr:read` `hr:payroll_read` `hr:write` `hr:payroll_write` `hr:admin` `mcp:report` |
 | `https://www.miraikei.com/mcp/tax` | MIRAI確定申告：個人事業主の確定申告 | `tax:read` `tax:classify` `tax:write` `mcp:report` |
 | `https://www.miraikei.com/mcp/hub` | MIRAI Hub：組織の情報・事業所と部門・取引先などのマスタ・口座・プロジェクトの配分、MIRAI Company の企業情報 | `invoice:read` `accounting:read` `accounting:journal_write` `expenses:read` `hub:read` `hub:write` `mcp:report` |
