@@ -139,7 +139,7 @@ Connect only the apps you use, and the list of tools the AI reads gets smaller. 
 | `https://www.miraikei.com/mcp/taxpro` | MIRAI Tax Pro: Client management for tax accounting offices | `workspace:read` `taxpro:read` `taxpro:billing` `taxpro:write` `connect:read` `mcp:report` |
 
 - You connect the same way as `https://www.miraikei.com/mcp`. Only the URL you enter in the AI app changes.
-- Every endpoint also has the common tools such as `miraikei_context`, help and guides. Tools of other apps do not appear. To use other apps too, also connect their endpoints or `https://www.miraikei.com/mcp`.
+- Every endpoint also has the common tools such as `miraikei_context`, help and guides. Operations of other apps are not available. To use other apps too, also connect their endpoints or `https://www.miraikei.com/mcp`.
 - Connections and permissions are per endpoint. Sign in for each endpoint and allow the operations of its app. Your current connection to `https://www.miraikei.com/mcp` keeps working.
 - On the MIRAI Tax endpoint you can choose only sole-proprietor organizations, and on the MIRAI Tax Pro endpoint only offices that can use MIRAI Tax Pro.
 - The scopes can include scopes of other apps. For example, the MIRAI Invoice endpoint includes `accounting:journal_write` for the tool that creates journal entries from invoices.

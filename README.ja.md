@@ -139,7 +139,7 @@ codex mcp login miraikei
 | `https://www.miraikei.com/mcp/taxpro` | MIRAI税務：税理士事務所の顧問先の管理 | `workspace:read` `taxpro:read` `taxpro:billing` `taxpro:write` `connect:read` `mcp:report` |
 
 - つなぎ方は `https://www.miraikei.com/mcp` と同じです。AI のアプリに入れる URL だけが変わります。
-- どの接続先にも `miraikei_context`・ヘルプ・ガイドなどの共通のツールが付きます。ほかのアプリのツールは出ません。ほかのアプリも使うときは、そのアプリの接続先か `https://www.miraikei.com/mcp` もつなぎます。
+- どの接続先にも `miraikei_context`・ヘルプ・ガイドなどの共通のツールが付きます。ほかのアプリの操作は使えません。ほかのアプリも使うときは、そのアプリの接続先か `https://www.miraikei.com/mcp` もつなぎます。
 - 接続と許可は接続先ごとです。接続先ごとにサインインして、その接続先のアプリの操作を許可します。今の `https://www.miraikei.com/mcp` の接続はそのまま使えます。
 - MIRAI確定申告の接続先では個人事業の組織だけを、MIRAI税務の接続先では MIRAI税務を使える事務所だけを選べます。
 - スコープには、ほかのアプリのスコープが入ることがあります。たとえば MIRAI請求書の接続先には、請求書から仕訳を作るツールに使う `accounting:journal_write` が入ります。
