@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 (2026-12-20)
+
+- README: add the endpoints by app (`https://www.miraikei.com/mcp/<app>`, 11 apps) with what each covers and its scopes. Connecting only the apps you use makes the list of tools the AI reads smaller. Connections, permissions and access tokens are per endpoint, and the current `https://www.miraikei.com/mcp` connection keeps working. The plugins and skills still connect to `https://www.miraikei.com/mcp`.
+
 ## 1.1.2 (2026-12-19)
 
 - README and llms-install.md: the tools an AI app sees now also depend on the operations allowed on the connection. The tools every connection gets always appear. Operations not allowed when connecting need reconnecting and allowing them; reconnecting does not help when the organization or the person's permissions do not allow them.

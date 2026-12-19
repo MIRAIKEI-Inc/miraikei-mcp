@@ -120,6 +120,33 @@ codex mcp login miraikei
 - どの接続にも付くツール（`miraikei_context`・ヘルプ・ガイドなど）はいつも出ます。つなぐときに許可しなかった操作を使うときは、AI のアプリからつなぎ直して許可します。組織が許可していない操作や、本人の権限が足りない操作は、つなぎ直しても使えません。操作ごとの理由は `miraikei_context` で分かります。
 - ツールの題名と説明は日本語で返ります。
 
+## アプリごとの接続先
+
+使うアプリだけをつなぐと、AI が読むツールの一覧が小さくなります。使うアプリが決まっているときは、下の表の URL を AI のアプリに入れてつなぎます。全部のアプリを使うときは、これまでどおり `https://www.miraikei.com/mcp` をつなぎます。
+
+| 接続先 | アプリとできること | スコープ |
+|---|---|---|
+| `https://www.miraikei.com/mcp/invoice` | MIRAI請求書：請求書などの書類の発行・受領・回収、保存した書類の原本の取り出し | `invoice:read` `invoice:export` `invoice:draft` `invoice:request_approval` `invoice:issue` `invoice:send` `invoice:mark_paid` `accounting:read` `accounting:journal_write` `hub:read` `mcp:report` |
+| `https://www.miraikei.com/mcp/accounting` | MIRAI会計：仕訳・試算表・決算書、明細の登録、外部の会計ソフトとの連携 | `accounting:read` `accounting:journal_write` `accounting:journal_approve` `accounting:statement_read` `accounting:statement_register` `accounting:statement_link` `mcp:report` |
+| `https://www.miraikei.com/mcp/expenses` | MIRAI経費：経費精算・立替の申請と承認 | `accounting:journal_write` `expenses:read` `expenses:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/hr` | MIRAI労務：勤怠・給与・手続き | `hr:read` `hr:payroll_read` `hr:write` `hr:payroll_write` `hr:admin` `mcp:report` |
+| `https://www.miraikei.com/mcp/tax` | MIRAI確定申告：個人事業主の確定申告 | `tax:read` `tax:classify` `tax:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/hub` | MIRAI Hub：組織の情報・事業所と部門・取引先などのマスタ・口座・プロジェクトの配分、MIRAI Company の企業情報 | `invoice:read` `accounting:read` `accounting:journal_write` `expenses:read` `hub:read` `hub:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/flow` | MIRAI Flow：申請・承認・決裁 | `flow:read` `flow:write` `flow:approve` `mcp:report` |
+| `https://www.miraikei.com/mcp/connect` | MIRAI Connect：名刺・顧客・商談 | `workspace:read` `workspace:write` `connect:read` `connect:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/pay` | MIRAI Pay：決済と入金の記録・顧客・決済リンク・サブスクリプション・会計への連携 | `pay:read` `pay:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/workspace` | MIRAI Workspace：チャット・タスク・ドキュメント・カレンダー・会議・ファイル | `workspace:read` `workspace:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/taxpro` | MIRAI税務：税理士事務所の顧問先の管理 | `workspace:read` `taxpro:read` `taxpro:billing` `taxpro:write` `connect:read` `mcp:report` |
+
+- つなぎ方は `https://www.miraikei.com/mcp` と同じです。AI のアプリに入れる URL だけが変わります。
+- どの接続先にも `miraikei_context`・ヘルプ・ガイドなどの共通のツールが付きます。ほかのアプリのツールは出ません。ほかのアプリも使うときは、そのアプリの接続先か `https://www.miraikei.com/mcp` もつなぎます。
+- 接続と許可は接続先ごとです。接続先ごとにサインインして、その接続先のアプリの操作を許可します。今の `https://www.miraikei.com/mcp` の接続はそのまま使えます。
+- MIRAI確定申告の接続先では個人事業の組織だけを、MIRAI税務の接続先では MIRAI税務を使える事務所だけを選べます。
+- スコープには、ほかのアプリのスコープが入ることがあります。たとえば MIRAI請求書の接続先には、請求書から仕訳を作るツールに使う `accounting:journal_write` が入ります。
+- `resource` パラメーターには接続先の URL をそのまま入れます（末尾に `/` を付けません）。保護リソースのメタデータは `https://www.miraikei.com/.well-known/oauth-protected-resource/mcp/<アプリ>` にあり、`scopes_supported` は表のスコープと同じです。アクセストークンは発行を受けた接続先でだけ使えます。
+- アプリごとの接続先で接続を確かめたのは Codex CLI です。ほかの AI のアプリは、接続は未確認です。
+- このリポジトリのプラグイン（`.mcp.json` など）は `https://www.miraikei.com/mcp` につなぎます。スキルがいくつものアプリをまたぐためです。
+
 ## AI に任せられること
 
 - AI が使えるのは、つないだ本人の MIRAIKEI の権限の中で、組織と本人の両方が許可した操作だけです。
