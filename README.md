@@ -120,6 +120,33 @@ Ask in your own words. The AI chooses the tools. The tools cover these MIRAIKEI 
 - The tools every connection gets (`miraikei_context`, help, guides and so on) always appear. To use an operation that was not allowed when connecting, reconnect from the AI app and allow it. Reconnecting does not help when the organization does not allow the operation or the person lacks the permission. `miraikei_context` shows the reason for each operation.
 - Tool titles and descriptions are returned in Japanese.
 
+## Endpoints by app
+
+Connect only the apps you use, and the list of tools the AI reads gets smaller. When you know which apps you will use, enter the URLs in the table below in your AI app. To use every app, connect `https://www.miraikei.com/mcp` as before.
+
+| Endpoint | App and what you can do | Scopes |
+|---|---|---|
+| `https://www.miraikei.com/mcp/invoice` | MIRAI Invoice: Issue, receive and collect invoices and other documents, and get the originals of saved documents | `invoice:read` `invoice:export` `invoice:draft` `invoice:request_approval` `invoice:issue` `invoice:send` `invoice:mark_paid` `accounting:read` `accounting:journal_write` `hub:read` `mcp:report` |
+| `https://www.miraikei.com/mcp/accounting` | MIRAI Accounting: Journal entries, trial balances and financial statements, registering statement lines, and integration with external accounting software | `accounting:read` `accounting:journal_write` `accounting:journal_approve` `accounting:statement_read` `accounting:statement_register` `accounting:statement_link` `mcp:report` |
+| `https://www.miraikei.com/mcp/expenses` | MIRAI Expense: Submitting and withdrawing expense and reimbursement reports, accounting review and reimbursement records (approval is on MIRAI Flow) | `accounting:journal_write` `expenses:read` `expenses:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/hr` | MIRAI HR: Attendance, payroll and HR procedures | `hr:read` `hr:payroll_read` `hr:write` `hr:payroll_write` `hr:admin` `mcp:report` |
+| `https://www.miraikei.com/mcp/tax` | MIRAI Tax: Tax returns for sole proprietors | `tax:read` `tax:classify` `tax:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/hub` | MIRAI Hub: Organization details, offices and departments, customers and other master data, bank accounts, project allocation, and company information from MIRAI Company | `invoice:read` `accounting:read` `accounting:journal_write` `expenses:read` `hub:read` `hub:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/flow` | MIRAI Flow: Requests, approvals and decisions | `flow:read` `flow:write` `flow:approve` `mcp:report` |
+| `https://www.miraikei.com/mcp/connect` | MIRAI Connect: Business cards, customers and deals | `workspace:read` `workspace:write` `connect:read` `connect:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/pay` | MIRAI Pay: Payments and payment records, customers, payment links, subscriptions and posting to accounting | `pay:read` `pay:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/workspace` | MIRAI Workspace: Chat, tasks, documents, calendars, meetings and files | `workspace:read` `workspace:write` `mcp:report` |
+| `https://www.miraikei.com/mcp/taxpro` | MIRAI Tax Pro: Client management for tax accounting offices | `workspace:read` `taxpro:read` `taxpro:billing` `taxpro:write` `connect:read` `mcp:report` |
+
+- You connect the same way as `https://www.miraikei.com/mcp`. Only the URL you enter in the AI app changes.
+- Every endpoint also has the common tools such as `miraikei_context`, help and guides. Operations of other apps are not available. To use other apps too, also connect their endpoints or `https://www.miraikei.com/mcp`.
+- Connections and permissions are per endpoint. Sign in for each endpoint and allow the operations of its app. Your current connection to `https://www.miraikei.com/mcp` keeps working.
+- On the MIRAI Tax endpoint you can choose only sole-proprietor organizations, and on the MIRAI Tax Pro endpoint only offices that can use MIRAI Tax Pro.
+- The scopes can include scopes of other apps. For example, the MIRAI Invoice endpoint includes `accounting:journal_write` for the tool that creates journal entries from invoices.
+- Set the `resource` parameter to the endpoint URL exactly as shown (no trailing `/`). The protected resource metadata is at `https://www.miraikei.com/.well-known/oauth-protected-resource/mcp/<app>`, and its `scopes_supported` matches the scopes in the table. An access token works only on the endpoint it was issued for.
+- Connections to the endpoints by app have been checked with Codex CLI. Connections from other AI apps have not been checked yet.
+- The plugins in this repository (`.mcp.json` and others) connect to `https://www.miraikei.com/mcp`, because the skills span several apps.
+
 ## How access works
 
 - The AI can only use operations that are within the connecting person's MIRAIKEI permissions and that both the organization and the person have allowed.
