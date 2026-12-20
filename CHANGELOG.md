@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 (2026-12-21)
+
+- Listings: the descriptions in the Claude, Cursor and Gemini manifests and in `server.json` are now in Japanese and start with free accounting software for businesses in Japan. `server.json` keeps a short English line.
+- Cursor: add search keywords (会計・請求書・経費精算・給与・勤怠) and use the 512×512 logo on a white background (`assets/logo-white-512-v1.png`).
+- `server.json`: the icon is now the 512×512 PNG at `https://assets.miraikei.com/logo-white-512-v1.png`.
+
 ## 1.1.3 (2026-12-20)
 
 - README: add the endpoints by app (`https://www.miraikei.com/mcp/<app>`, 11 apps) with what each covers and its scopes. Connecting only the apps you use makes the list of tools the AI reads smaller. Connections, permissions and access tokens are per endpoint, and the current `https://www.miraikei.com/mcp` connection keeps working. The plugins and skills still connect to `https://www.miraikei.com/mcp`.
