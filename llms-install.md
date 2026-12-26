@@ -2,8 +2,6 @@
 
 These notes are for AI agents, such as Cline, that set up MCP servers for a user.
 
-> Status: Cline support is planned. Until MIRAIKEI registers Cline's OAuth redirect URI, signing in from Cline fails with `invalid_redirect_uri`. If that happens, stop and tell the user that MIRAIKEI does not support Cline yet. Do not try other workarounds.
-
 ## What this server is
 
 - A remote MCP server hosted by MIRAIKEI Inc. There is nothing to install, build or run locally.
@@ -33,7 +31,7 @@ The user needs a MIRAIKEI account. An admin of the user's MIRAIKEI organization 
 }
 ```
 
-3. Save the file. When Cline starts OAuth for `miraikei`, a MIRAIKEI page opens in the browser.
+3. Save the file. If Cline prompts you to authorize `miraikei`, start authorization in Cline. The MIRAIKEI sign-in page opens in the browser.
 4. Ask the user to sign in on that page and choose the organization. Then they choose the operations to allow and press 「許可してつなぐ」 (Allow and connect).
 5. When the connection is ready, the MIRAIKEI tools appear in the server's tool list.
 

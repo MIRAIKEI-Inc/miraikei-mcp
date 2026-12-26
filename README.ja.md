@@ -166,7 +166,7 @@ codex mcp login miraikei
 | Claude Code・Codex | [はじめかた](#はじめかた)のプラグインで入れると、スキルも入ります。 |
 | Cursor・Visual Studio Code・Gemini CLI | 下に設定の例があります。 |
 | ChatGPT・Gemini のアプリ・Microsoft 365 Copilot・Meta Muse・Perplexity | 対応予定です。まだ使えません。 |
-| Cline | 対応予定です。まだ使えません。 |
+| Cline | Streamable HTTP の接続先を追加し、OAuth でサインインします。[Cline の設定手順](llms-install.md#steps-for-cline)を参照してください。 |
 | そのほかの MCP クライアント | このままでは使えません。[そのほかのクライアント](#そのほかのクライアント)を見てください。 |
 
 設定の例はクライアントのバージョンによって合わないことがあり、画面や項目の名前が違うこともあります。URL を入れて接続を始めると、MIRAIKEI のサインインの画面が開きます。

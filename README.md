@@ -166,7 +166,7 @@ Connect only the apps you use, and the list of tools the AI reads gets smaller. 
 | Claude Code, Codex | Install the plugin in [Getting started](#getting-started) to get the skills too. |
 | Cursor, Visual Studio Code, Gemini CLI | Configuration examples are below. |
 | ChatGPT, Gemini app, Microsoft 365 Copilot, Meta Muse, Perplexity | Planned. Not available yet. |
-| Cline | Planned. Not available yet. |
+| Cline | Add the Streamable HTTP endpoint and sign in with OAuth. See the [Cline setup steps](llms-install.md#steps-for-cline). |
 | Other MCP clients | Not available as is. See [Other clients](#other-clients). |
 
 The configuration examples may not match every client version. Screen and field names can differ. When you add the URL and start connecting, the MIRAIKEI sign-in page opens.
