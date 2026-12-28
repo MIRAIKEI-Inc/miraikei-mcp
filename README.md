@@ -88,6 +88,22 @@ If you see that AI integration is off, ask your organization admin to do step 1.
 
 The plugin installs these skills. The AI picks the skill that fits your request. In every skill, operations such as sending, approving or closing run only after the person confirms them on a MIRAIKEI page.
 
+### Japanese rules
+
+These skills list what to check and the source for each point, based on National Tax Agency documents. They work without a MIRAIKEI connection, using the documents you have. When connected, the AI can check the journal entries and documents saved in MIRAIKEI.
+
+| Skill | Use it to |
+|---|---|
+| [`miraikei-consumption-tax-check`](skills/miraikei-consumption-tax-check/SKILL.md) | Check the consumption tax rate, tax category and deductible share of a transaction, and prepare for the 1% rate on food from April 2027 |
+| [`miraikei-qualified-invoice-check`](skills/miraikei-qualified-invoice-check/SKILL.md) | Check whether an invoice or receipt has the items a qualified invoice needs, and draft a correction request |
+| [`miraikei-electronic-records-check`](skills/miraikei-electronic-records-check/SKILL.md) | Check how electronic transaction data is kept under the Electronic Books Preservation Act and list what is missing |
+
+They do not replace tax advice. If you are unsure, ask a tax accountant or the tax office.
+
+### Monthly work
+
+These skills need a MIRAIKEI connection.
+
 | Skill | Use it to |
 |---|---|
 | `miraikei-month-end-close` | Check unapproved journal entries, unregistered statement lines and expenses waiting for accounting review before the month-end close |
@@ -152,7 +168,7 @@ Connect only the apps you use, and the list of tools the AI reads gets smaller. 
 - The AI can only use operations that are within the connecting person's MIRAIKEI permissions and that both the organization and the person have allowed.
 - Scopes are the upper limit. When signing in, the person chooses the organization and the operations to allow.
 - Some operations, such as issuing or sending invoices and approving journal entries, are prepared by the AI first. Normally, the person reviews the operation on a MIRAIKEI page and confirms it, and then the AI runs it. A reply in the AI conversation does not count as this confirmation. Other allowed operations, such as creating or editing invoice drafts, are saved as soon as the AI runs them.
-- For operations the organization allows to be delegated, the person can choose 「条件内で委任」 (Delegate within limits) when consenting, and the AI then runs them without confirmation.
+- For operations the organization allows to be delegated, the person can choose 「確認なし」 (No confirmation) when connecting, and the AI then runs them without confirmation.
 - Only when the organization has turned it on, a person can verify their identity with a passkey or an email code and then let the AI run selected operations without confirmation for a set time (1 to 24 hours, up to the organization's maximum). This is available only to administrators (or higher) of the app the operation belongs to (MIRAI Invoice, MIRAI Accounting, MIRAI HR or MIRAI Workspace), connecting from an app that MIRAIKEI has verified, and only for operations the organization has selected. It is off by default. The person is notified when it starts and ends, and can stop it at any time.
 - Some operations are confirmed by the person every time, even when delegated. Examples include approving or rejecting requests in MIRAI Flow, changing HR access or accounts, closing a fiscal year and permanently deleting files from the trash.
 - Feedback and problem reports to the MIRAIKEI team are sent only from connections where the person allowed 「MIRAIKEI への不具合の報告」 (Report problems to MIRAIKEI, scope `mcp:report`) when connecting. The organization must allow it too; it is off at first.
@@ -162,7 +178,7 @@ Connect only the apps you use, and the list of tools the AI reads gets smaller. 
 
 | Client | Status |
 |---|---|
-| Claude | Add it as a custom connector with the endpoint URL. A listing in the Claude Connectors Directory has been submitted and is under review. |
+| Claude | Add it from the Claude Connectors Directory, or as a custom connector with the endpoint URL. |
 | Claude Code, Codex | Install the plugin in [Getting started](#getting-started) to get the skills too. |
 | Cursor, Visual Studio Code, Gemini CLI | Configuration examples are below. |
 | ChatGPT, Gemini app, Microsoft 365 Copilot, Meta Muse, Perplexity | Planned. Not available yet. |
@@ -174,6 +190,14 @@ The configuration examples may not match every client version. Screen and field 
 On the MIRAIKEI page that opens, sign in and choose the organization. Then choose the operations to allow and press 「許可してつなぐ」 (Allow and connect).
 
 ### Claude
+
+Add it from the directory:
+
+1. In **Customize > Connectors**, press **+** and choose MIRAIKEI from the directory.
+2. Press **Connect** and sign in to MIRAIKEI.
+3. In a conversation, turn on MIRAIKEI under **+ > Connectors**.
+
+Or add it with the URL:
 
 1. In **Customize > Connectors**, press **+ Add** and choose **Add custom connector**.
 2. Enter a name (for example, `MIRAIKEI`) and the URL `https://www.miraikei.com/mcp`, then press **Continue**.

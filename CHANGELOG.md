@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-29)
+
+- Add three skills (Japanese) for Japanese rules: consumption tax rates, tax categories and deductions (including the 1% rate on food from April 2027), qualified invoices, and electronic record keeping. They also work without a MIRAIKEI connection and list the National Tax Agency source for each point.
+- README: MIRAIKEI is now in the Claude Connectors Directory. The steps start with adding it from the directory.
+- README and llms-install.md: use the current name of the setting that skips confirmation, 「確認なし」 (No confirmation).
+
 ## 1.1.4 (2026-12-21)
 
 - Listings: the descriptions in the Claude, Cursor and Gemini manifests and in `server.json` are now in Japanese and start with free accounting software for businesses in Japan. `server.json` keeps a short English line.
